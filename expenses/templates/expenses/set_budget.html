@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Monthly Budget | SmartExpense</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eaf0fa, #f4f6fb);
+            min-height: 100vh;
+            color: #243653;
+        }
+
+        .navbar {
+            background: #243653;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 23px;
+        }
+
+        .navbar span {
+            color: #dce5f2;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 65px auto;
+            padding: 20px;
+        }
+
+        .budget-card {
+            background: white;
+            padding: 45px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(36,54,83,0.10);
+            text-align: center;
+        }
+
+        .icon {
+            width: 75px;
+            height: 75px;
+            background: #e4f3eb;
+            color: #168451;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin: 0 auto 20px;
+        }
+
+        h1 {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #8992a3;
+            font-size: 14px;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        form {
+            text-align: left;
+        }
+
+        form p {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #dce2ec;
+            border-radius: 9px;
+            font-size: 17px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #3563a6;
+            box-shadow: 0 0 0 3px rgba(53,99,166,0.10);
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            background: #243653;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .save-btn:hover {
+            background: #385477;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #3563a6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .note {
+            margin-top: 25px;
+            padding: 14px;
+            background: #f0f5fc;
+            border-radius: 9px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media(max-width: 600px) {
+            .budget-card {
+                padding: 30px 22px;
+            }
+
+            .container {
+                margin: 30px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>SmartExpense</h2>
+        <span>Manage Your Money Smartly</span>
+    </div>
+
+    <div class="container">
+
+        <div class="budget-card">
+
+            <div class="icon">₹</div>
+
+            <h1>Set Monthly Budget</h1>
+
+            <p class="subtitle">
+                Plan your monthly spending and stay in control
+                of your finances.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="save-btn">
+                    Save Monthly Budget
+                </button>
+            </form>
+
+            <a href="{% url 'dashboard' %}" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+            <div class="note">
+                💡 Tip: Set a realistic monthly budget to track
+                your expenses and improve your savings.
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
