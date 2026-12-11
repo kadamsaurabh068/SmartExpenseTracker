@@ -100,4 +100,4 @@ Saurabh Kadam
 
 ## Project Status
 
-Developed as a personal Django project.
+Developed as a personal python project.
